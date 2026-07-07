@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Rapports — EDILPA{% endblock %}
+{% block content %}
+<h2 style="font-family: Georgia, serif; color: var(--navy);">Rapports</h2>
+<div style="display:flex; flex-direction:column; gap:10px; max-width:380px;">
+  <a class="btn btn-secondary" href="{{ url_for('index') }}">Liste générale (+ impression / Excel)</a>
+  <a class="btn btn-secondary" href="{{ url_for('rapport_ministere') }}">Membres par ministère</a>
+  <a class="btn btn-secondary" href="{{ url_for('rapport_zone') }}">Membres par zone</a>
+  <a class="btn btn-secondary" href="{{ url_for('rapport_anniversaires') }}">Anniversaires du mois</a>
+  <a class="btn btn-secondary" href="{{ url_for('dons') }}">Dîmes et offrandes</a>
+  <a class="btn btn-secondary" href="{{ url_for('presences') }}">Présence aux cultes</a>
+</div>
+{% endblock %}

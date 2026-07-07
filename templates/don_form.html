@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Nouveau don — EDILPA{% endblock %}
+{% block content %}
+<h2 style="font-family: Georgia, serif; color: var(--navy);">Enregistrer un don</h2>
+<form method="post" style="max-width:380px;">
+  <label>Membre</label>
+  <select name="membre_id">
+    <option value="">— Anonyme —</option>
+    {% for m in membres %}
+    <option value="{{ m['id'] }}">{{ m['nom'] }} {{ m['prenom'] }}</option>
+    {% endfor %}
+  </select>
+
+  <label>Date</label>
+  <input type="date" name="date_don" value="{{ today }}">
+
+  <label>Type</label>
+  <select name="type">
+    <option value="Dîme">Dîme</option>
+    <option value="Offrande">Offrande</option>
+    <option value="Don spécial">Don spécial</option>
+  </select>
+
+  <label>Montant</label>
+  <input type="number" name="montant" step="0.01" min="0.01" required>
+
+  <label>Devise</label>
+  <select name="devise">
+    <option value="HTG">HTG (Gourdes)</option>
+    <option value="USD">USD</option>
+  </select>
+
+  <label>Note (optionnel)</label>
+  <input type="text" name="note">
+
+  <div style="margin-top:20px; display:flex; gap:8px;">
+    <button class="btn btn-primary" type="submit">Enregistrer</button>
+    <a class="btn btn-secondary" href="{{ url_for('dons') }}">Annuler</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Membres — EDILPA{% endblock %}
+{% block content %}
+<div class="toolbar">
+  <form class="search" action="{{ url_for('index') }}" method="get">
+    <input type="text" name="q" placeholder="Rechercher (nom, téléphone, ministère)" value="{{ q }}">
+    <button class="btn btn-secondary" type="submit">Rechercher</button>
+  </form>
+  <a class="btn btn-primary" href="{{ url_for('nouveau') }}">+ Nouveau membre</a>
+  <a class="btn btn-secondary" href="{{ url_for('imprimer', q=q) }}" target="_blank">Imprimer</a>
+  <a class="btn btn-secondary" href="{{ url_for('export_excel') }}">Exporter Excel</a>
+  <a class="btn btn-secondary" href="{{ url_for('import_excel') }}">Importer Excel</a>
+  <a class="btn btn-secondary" href="{{ url_for('rapports') }}">Rapports</a>
+  <form action="{{ url_for('sauvegarder') }}" method="post">
+    <button class="btn btn-secondary" type="submit">Sauvegarder</button>
+  </form>
+</div>
+
+<div class="count">{{ total }} membre{{ 's' if total != 1 else '' }}{% if q %} trouvé(s) pour « {{ q }} »{% endif %}</div>
+
+{% if membres %}
+<table>
+  <thead>
+    <tr>
+      <th>Nom</th>
+      <th>Téléphone</th>
+      <th>Ministère</th>
+      <th>Statut</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for m in membres %}
+    <tr>
+      <td>{{ m['nom'] }} {{ m['prenom'] }}</td>
+      <td>{{ m['telephone'] or '—' }}</td>
+      <td>{{ m['ministere'] or '—' }}</td>
+      <td><span class="badge badge-{{ (m['statut'] or 'actif')|lower }}">{{ m['statut'] or 'Actif' }}</span></td>
+      <td class="row-actions">
+        <a class="btn btn-secondary btn-sm" href="{{ url_for('modifier', membre_id=m['id']) }}">Modifier</a>
+        <a class="btn btn-secondary btn-sm" href="{{ url_for('carte', membre_id=m['id']) }}" target="_blank">Carte</a>
+        <form action="{{ url_for('supprimer', membre_id=m['id']) }}" method="post" onsubmit="return confirm('Supprimer ce membre ?');">
+          <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="empty">Aucun membre {% if q %}ne correspond à cette recherche{% else %}enregistré pour l'instant{% endif %}. Commence par ajouter un membre.</div>
+{% endif %}
+{% endblock %}

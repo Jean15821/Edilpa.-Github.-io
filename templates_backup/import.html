@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Importer Excel — EDILPA{% endblock %}
+{% block content %}
+<h2 style="font-family: Georgia, serif; color: var(--navy);">Importer depuis Excel</h2>
+<p style="font-size:0.85rem; color:#555; max-width:520px;">
+  Le fichier doit avoir les colonnes dans cet ordre : <strong>N°, Nom, Prénom, Sexe, Date de naissance, Téléphone, Adresse, Ministère, Date de baptême, Statut</strong> (comme dans le fichier exporté). Laisse la colonne N° vide pour créer un nouveau membre, ou garde le numéro existant pour mettre à jour sa fiche.
+</p>
+<form method="post" enctype="multipart/form-data" style="margin-top:16px;">
+  <input type="file" name="fichier" accept=".xlsx" required style="margin-bottom:14px; display:block;">
+  <div>
+    <button class="btn btn-primary" type="submit">Importer</button>
+    <a class="btn btn-secondary" href="{{ url_for('index') }}">Annuler</a>
+  </div>
+</form>
+{% endblock %}

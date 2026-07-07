@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Dîmes et offrandes — EDILPA{% endblock %}
+{% block content %}
+<h2 style="font-family: Georgia, serif; color: var(--navy);">Dîmes et offrandes</h2>
+
+<div class="toolbar">
+  <a class="btn btn-primary" href="{{ url_for('don_nouveau') }}">+ Enregistrer un don</a>
+</div>
+
+<form method="get" style="margin-bottom:16px; display:flex; gap:8px; max-width:320px; flex-wrap:wrap;">
+  <select name="mois">
+    <option value="">Tous les mois</option>
+    {% for i in range(1, 13) %}
+    <option value="{{ i }}" {{ 'selected' if mois|string == i|string else '' }}>{{ i }}</option>
+    {% endfor %}
+  </select>
+  <input type="text" name="annee" placeholder="Année (ex: 2026)" value="{{ annee }}" style="width:120px;">
+  <button class="btn btn-secondary" type="submit">Filtrer</button>
+</form>
+
+<div class="count">Total affiché : {{ "%.2f"|format(total) }} (devises combinées, voir détail par ligne)</div>
+
+{% if rows %}
+<table>
+  <thead><tr><th>Date</th><th>Membre</th><th>Type</th><th>Montant</th><th></th></tr></thead>
+  <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r['date_don'] }}</td>
+      <td>{{ (r['nom'] + ' ' + r['prenom']) if r['nom'] else 'Anonyme' }}</td>
+      <td>{{ r['type'] }}</td>
+      <td>{{ "%.2f"|format(r['montant']) }} {{ r['devise'] }}</td>
+      <td>
+        <form action="{{ url_for('don_supprimer', don_id=r['id']) }}" method="post" onsubmit="return confirm('Supprimer ce don ?');">
+          <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="empty">Aucun don enregistré pour cette période.</div>
+{% endif %}
+
+<div style="margin-top:16px;"><a class="btn btn-secondary" href="{{ url_for('rapports') }}">← Retour aux rapports</a></div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ titre }} — EDILPA{% endblock %}
+{% block content %}
+<h2 style="font-family: Georgia, serif; color: var(--navy);">{{ titre }}</h2>
+<div class="count">{{ total_general }} membre(s) au total</div>
+<table>
+  <thead><tr><th>Groupe</th><th>Nombre</th></tr></thead>
+  <tbody>
+    {% for r in rows %}
+    <tr><td>{{ r['groupe'] }}</td><td>{{ r['total'] }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+<div style="margin-top:16px;"><a class="btn btn-secondary" href="{{ url_for('rapports') }}">← Retour aux rapports</a></div>
+{% endblock %}

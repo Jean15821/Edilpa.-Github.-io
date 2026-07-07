@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Présence aux cultes — EDILPA{% endblock %}
+{% block content %}
+<h2 style="font-family: Georgia, serif; color: var(--navy);">Présence aux cultes</h2>
+
+<form method="get" style="margin-bottom:16px; display:flex; gap:8px; max-width:320px;">
+  <input type="date" name="date" value="{{ date_culte }}">
+  <button class="btn btn-secondary" type="submit">Charger</button>
+</form>
+
+<form method="post">
+  <input type="hidden" name="date_culte" value="{{ date_culte }}">
+  <div class="count">{{ deja_presents_ids|length }} / {{ total_membres }} présent(s) actuellement enregistré(s) pour le {{ date_culte }}</div>
+  {% if membres %}
+  <table>
+    <thead><tr><th>Présent</th><th>Nom</th><th>Ministère</th></tr></thead>
+    <tbody>
+      {% for m in membres %}
+      <tr>
+        <td><input type="checkbox" name="present" value="{{ m['id'] }}" {{ 'checked' if m['id'] in deja_presents_ids else '' }}></td>
+        <td>{{ m['nom'] }} {{ m['prenom'] }}</td>
+        <td>{{ m['ministere'] or '—' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <button class="btn btn-primary" type="submit" style="margin-top:16px;">Enregistrer la présence</button>
+  {% else %}
+  <div class="empty">Aucun membre enregistré encore.</div>
+  {% endif %}
+</form>
+
+{% if historique %}
+<h3 style="font-family: Georgia, serif; color: var(--navy); margin-top:30px; font-size:1rem;">Historique récent</h3>
+<table>
+  <thead><tr><th>Date</th><th>Présents</th></tr></thead>
+  <tbody>
+    {% for h in historique %}
+    <tr><td>{{ h['date_culte'] }}</td><td>{{ h['nb_presents'] }} / {{ h['nb_total'] }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+<div style="margin-top:16px;"><a class="btn btn-secondary" href="{{ url_for('rapports') }}">← Retour aux rapports</a></div>
+{% endblock %}

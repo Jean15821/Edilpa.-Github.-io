@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Anniversaires — EDILPA{% endblock %}
+{% block content %}
+<h2 style="font-family: Georgia, serif; color: var(--navy);">Anniversaires — {{ noms_mois[mois_choisi - 1] }}</h2>
+<form method="get" style="margin-bottom:16px; display:flex; gap:8px; max-width:300px;">
+  <select name="mois">
+    {% for i in range(1, 13) %}
+    <option value="{{ i }}" {{ 'selected' if i == mois_choisi else '' }}>{{ noms_mois[i-1] }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn btn-secondary" type="submit">Afficher</button>
+</form>
+
+{% if resultats %}
+<table>
+  <thead><tr><th>Jour</th><th>Nom</th><th>Ministère</th><th>Téléphone</th></tr></thead>
+  <tbody>
+    {% for jour, m in resultats %}
+    <tr>
+      <td>{{ jour }}</td>
+      <td>{{ m['nom'] }} {{ m['prenom'] }}</td>
+      <td>{{ m['ministere'] or '—' }}</td>
+      <td>{{ m['telephone'] or '—' }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="empty">Aucun anniversaire ce mois-ci.</div>
+{% endif %}
+<div style="margin-top:16px;"><a class="btn btn-secondary" href="{{ url_for('rapports') }}">← Retour aux rapports</a></div>
+{% endblock %}

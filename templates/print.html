@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Liste des membres — EDILPA</title>
+<style>
+  body { font-family: Georgia, serif; padding: 20px; color: #111; }
+  h1 { font-size: 1.3rem; border-bottom: 2px solid #16243d; padding-bottom: 8px; }
+  .meta { font-size: 0.8rem; color: #555; margin-bottom: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th, td { border: 1px solid #999; padding: 6px 8px; text-align: left; }
+  th { background: #eee; }
+  @media print {
+    .no-print { display: none; }
+  }
+</style>
+</head>
+<body>
+  <button class="no-print" onclick="window.print()" style="margin-bottom:16px;">🖨 Imprimer / Enregistrer en PDF</button>
+  <h1>EDILPA — Liste des membres</h1>
+  <div class="meta">Document généré le {{ date_impression }} — {{ membres|length }} membre(s)</div>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Nom</th><th>Sexe</th><th>Téléphone</th><th>Ministère</th><th>Statut</th></tr>
+    </thead>
+    <tbody>
+      {% for m in membres %}
+      <tr>
+        <td>{{ m['id'] }}</td>
+        <td>{{ m['nom'] }} {{ m['prenom'] }}</td>
+        <td>{{ m['sexe'] or '—' }}</td>
+        <td>{{ m['telephone'] or '—' }}</td>
+        <td>{{ m['ministere'] or '—' }}</td>
+        <td>{{ m['statut'] or '—' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

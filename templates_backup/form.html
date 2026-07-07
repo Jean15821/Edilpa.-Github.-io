@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Modifier' if membre else 'Nouveau' }} membre — EDILPA{% endblock %}
+{% block content %}
+<h2 style="font-family: Georgia, serif; color: var(--navy);">{{ 'Modifier le membre' if membre else 'Nouveau membre' }}</h2>
+<form method="post">
+  <div class="field-grid">
+    <div>
+      <label>Nom *</label>
+      <input type="text" name="nom" required value="{{ membre['nom'] if membre else '' }}">
+    </div>
+    <div>
+      <label>Prénom *</label>
+      <input type="text" name="prenom" required value="{{ membre['prenom'] if membre else '' }}">
+    </div>
+    <div>
+      <label>Sexe</label>
+      <select name="sexe">
+        <option value="">—</option>
+        {% for s in ['Homme', 'Femme'] %}
+        <option value="{{ s }}" {{ 'selected' if membre and membre['sexe']==s else '' }}>{{ s }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label>Date de naissance</label>
+      <input type="date" name="date_naissance" value="{{ membre['date_naissance'] if membre else '' }}">
+    </div>
+    <div>
+      <label>Téléphone</label>
+      <input type="tel" name="telephone" value="{{ membre['telephone'] if membre else '' }}">
+    </div>
+    <div>
+      <label>Statut</label>
+      <select name="statut">
+        {% for s in ['Actif', 'Visiteur', 'Inactif', 'Transféré'] %}
+        <option value="{{ s }}" {{ 'selected' if (membre and membre['statut']==s) or (not membre and s=='Actif') else '' }}>{{ s }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div style="grid-column: 1 / -1;">
+      <label>Adresse</label>
+      <input type="text" name="adresse" value="{{ membre['adresse'] if membre else '' }}">
+    </div>
+    <div>
+      <label>Ministère</label>
+      <input type="text" name="ministere" placeholder="Chorale, Diaconat, Jeunesse…" value="{{ membre['ministere'] if membre else '' }}">
+    </div>
+    <div>
+      <label>Date de baptême</label>
+      <input type="date" name="date_bapteme" value="{{ membre['date_bapteme'] if membre else '' }}">
+    </div>
+  </div>
+  <div style="margin-top: 20px; display: flex; gap: 8px;">
+    <button class="btn btn-primary" type="submit">Enregistrer</button>
+    <a class="btn btn-secondary" href="{{ url_for('index') }}">Annuler</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}EDILPA{% endblock %}</title>
+<style>
+  :root {
+    --navy: #16243d;
+    --navy-light: #233a5e;
+    --gold: #c9a227;
+    --cream: #faf8f3;
+    --ink: #1c1c1c;
+    --line: #e1ddd2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+  }
+  header {
+    background: var(--navy);
+    color: white;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  header svg { flex-shrink: 0; }
+  header h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.25rem;
+    margin: 0;
+    letter-spacing: 0.3px;
+  }
+  header span {
+    font-size: 0.75rem;
+    opacity: 0.75;
+    display: block;
+    font-weight: normal;
+  }
+  main { padding: 16px; max-width: 900px; margin: 0 auto; }
+  .flash {
+    background: #eef6ec;
+    border-left: 4px solid #4a7c3c;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+    border-radius: 2px;
+  }
+  .btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 6px;
+    border: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    text-align: center;
+  }
+  .btn-primary { background: var(--gold); color: var(--navy); }
+  .btn-secondary { background: white; color: var(--navy); border: 1px solid var(--line); }
+  .btn-danger { background: #fff; color: #a3372f; border: 1px solid #a3372f; }
+  .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  form.search { flex: 1; min-width: 160px; display: flex; gap: 8px; }
+  input, select {
+    padding: 9px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    width: 100%;
+  }
+  table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; font-size: 0.9rem; }
+  th { background: var(--navy-light); color: white; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.4px; }
+  tr:last-child td { border-bottom: none; }
+  .badge { padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; font-weight: 600; }
+  .badge-actif { background: #e3f0dd; color: #3a6b2c; }
+  .badge-visiteur { background: #fdf0d8; color: #8a6212; }
+  .badge-inactif { background: #ece8e1; color: #6b665a; }
+  .badge-transféré { background: #e4e9f5; color: #354a8c; }
+  .row-actions { display: flex; gap: 6px; }
+  label { font-size: 0.8rem; font-weight: 600; color: var(--navy); display: block; margin-bottom: 4px; margin-top: 12px; }
+  .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  @media (max-width: 560px) {
+    .field-grid { grid-template-columns: 1fr; }
+    table, thead, tbody, th, td, tr { font-size: 0.85rem; }
+  }
+  .empty { text-align: center; padding: 40px 20px; color: #888; }
+  .count { font-size: 0.85rem; color: #666; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+<header>
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="1.8">
+    <path d="M12 2 L12 22 M5 8 L19 8" stroke-linecap="round"/>
+  </svg>
+  <h1>EDILPA<span>Gestion des membres</span></h1>
+</header>
+<main>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>
